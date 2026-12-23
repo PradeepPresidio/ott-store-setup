@@ -1,6 +1,6 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-const CHOICES={biz:['company','prop'],theme:['auto','light','dark']},KEY='ott-setup-2',IDS=new Set(PARTS.flatMap(p=>p.steps.map(s=>s.id)));
+const CHOICES={biz:['company','prop'],theme:['auto','light','dark']},KEY='ott-setup-3',IDS=new Set(PARTS.flatMap(p=>p.steps.map(s=>s.id)));
 let S={biz:'company',theme:'auto',done:[]};
 // Saved data may be old or damaged, so only known values are taken.
 try{const x=JSON.parse(localStorage.getItem(KEY));for(const k in CHOICES)if(CHOICES[k].includes(x?.[k]))S[k]=x[k];if(Array.isArray(x?.done))S.done=[...new Set(x.done.filter(i=>IDS.has(i)))]}catch{}
@@ -10,8 +10,8 @@ let open=new Set();
 const pic=x=>{const i=x.indexOf(':'),f=x.slice(0,i),c=x.slice(i+1);return `<figure><button data-img="img/${f}.jpg" data-cap="${esc(c)}" aria-label="Enlarge picture: ${esc(c)}"><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`};
 function card(s){const d=has(s.id),note=s.note?.[S.biz];
  return `<details class="step${d?' fin':''}" id="${s.id}"${open.has(s.id)?' open':''}><summary><span class="n" aria-hidden="true">${d?'✓':s.n}</span><span class="st"><h3>${esc(s.t)}${d?'<span class="sr"> (done)</span>':''}</h3><span>${esc(s.time)}</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
- <div class="in"><p>${esc(s.why)}</p>${note?`<p class="note">${esc(note)}</p>`:''}
- <h4>How to do it</h4><ol class="how">${s.how.filter(h=>ok(h[3])).map(([a,b,p,,l])=>`<li><strong>${rich(a)}</strong>${b?`<span>${rich(b)}</span>`:''}${s.links?.[l]?`<a class="btn p" href="${esc(s.links[l][1])}" target="_blank" rel="noopener">${esc(s.links[l][0])} ↗</a>`:''}${p?pic(p):''}</li>`).join('')}</ol>
+ <div class="in"><p>${esc(s.why)}</p>${s.we?`<p class="we"><b>What we do</b>${esc(s.we)}</p>`:''}${note?`<p class="note">${esc(note)}</p>`:''}
+ <h4>What you do</h4><ol class="how">${s.how.filter(h=>ok(h[3])).map(([a,b,p,,l])=>`<li><strong>${rich(a)}</strong>${b?`<span>${rich(b)}</span>`:''}${s.links?.[l]?`<a class="btn p" href="${esc(s.links[l][1])}" target="_blank" rel="noopener">${esc(s.links[l][0])} ↗</a>`:''}${p?pic(p):''}</li>`).join('')}</ol>
  ${s.warn?`<p class="warn"><b>Important</b>${esc(s.warn)}</p>`:''}
  ${s.stuck?`<p class="note"><b>If something goes wrong</b>${esc(s.stuck)}</p>`:''}
  <p class="ok"><b>You are done when</b>${esc(s.done)}${s.tell?`<br>Then send us ${esc(s.tell).replace(/^that/,'a message that')}`:''}</p>
@@ -37,5 +37,5 @@ $('#big').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTa
 document.addEventListener('toggle',e=>{if(e.target.matches?.('.step'))e.target.open?open.add(e.target.id):open.delete(e.target.id)},true);
 $('#reset').onclick=()=>{if(confirm('Start again? This clears your progress on this device.')){S.done=[];save();open.clear();draw();scrollTo(0,0)}};
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
-$('#costs').innerHTML=COSTS.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+$('#we').innerHTML=WE.map(x=>`<li>${esc(x)}</li>`).join('');$('#costs').innerHTML=COSTS.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
 theme();draw();if(location.hash)show(location.hash.slice(1));
