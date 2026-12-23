@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google and Apple setup guide</title>
+<meta name="description" content="Every step to get a streaming app and its paid plans onto Google Play and the App Store."><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b3fd6'/%3E%3Cpath d='M9 16.5l5 5 9.5-11' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f9,#110d16);--bg2:light-dark(#efeaf4,#1a1421);--card:light-dark(#fff,#1b1522);--card2:light-dark(#f6f3f8,#241c2d);--line:light-dark(#e3dce9,#30273a);--line2:light-dark(#8d8297,#7c7088);--ink:light-dark(#1a1220,#f4eff7);--mute:light-dark(#5f5569,#b3a8be);--brand:light-dark(#5b3fd6,#a493ff);--onb:light-dark(#fff,#150f1c);--own:light-dark(#9a4600,#ffb27a);--own-s:light-dark(#fdeee0,#33210f);--dev:light-dark(#4a31bd,#b9acff);--dev-s:light-dark(#ece8fd,#251d45);--ok:light-dark(#08764b,#3ddc97);--ok-s:light-dark(#e2f5eb,#14261d);--bad:light-dark(#a8321f,#ff9d85);--bad-s:light-dark(#fdece8,#321a15);--shadow:0 1px 2px light-dark(rgba(30,15,45,.06),rgba(0,0,0,.35));--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.18;letter-spacing:-.015em;text-wrap:balance}button,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(4vw,16px)}
+header{background:linear-gradient(180deg,var(--bg2),var(--bg));padding:20px 0 6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;color:var(--mute)}.brand svg{width:26px;height:26px}
+h1{font-size:clamp(29px,4.6vw,44px);font-weight:800;margin-top:20px}.lead{color:var(--mute);margin:10px 0 20px;max-width:62ch;font-size:17px}
+.seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:9px;min-height:40px;padding:0 14px;font-size:14.5px;font-weight:550;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--line2)}
+.seg.s button{min-height:34px;padding:0 11px;font-size:13.5px}
+.picks{display:flex;flex-wrap:wrap;gap:14px 26px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.picks>div>span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:16px}
+.bar .row{min-height:60px;flex-wrap:nowrap}.pg{flex:1;max-width:420px}.pg b{font-size:14.5px;font-variant-numeric:tabular-nums}
+.track{height:7px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:5px}.track i{display:block;height:100%;background:var(--ok);border-radius:7px;transition:width .25s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 15px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-size:14.5px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}.btn:hover{border-color:var(--ink)}
+.btn.p{background:var(--brand);border-color:var(--brand);color:var(--onb)}
+.grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;padding-block:24px 60px;align-items:start}
+nav{position:sticky;top:78px;max-height:calc(100vh - 92px);overflow:auto;font-size:14.5px;scrollbar-width:thin}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:9px;color:var(--mute);text-decoration:none;font-weight:550}nav a:hover{background:var(--card2);color:var(--ink)}nav small{font-variant-numeric:tabular-nums;font-size:13px;flex:none}nav .fin small{color:var(--ok);font-weight:700}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+.next{border-color:var(--brand);display:flex;gap:14px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap}.next h2{font-size:20px;margin-top:2px}.next p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.next>div{flex:1 1 300px}
+.rules{padding-left:20px;margin:10px 0 0}.rules li{margin:5px 0}
+.early{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}.early a{display:inline-flex;align-items:center;min-height:40px;padding:4px 13px;border:1px solid var(--line2);border-radius:10px;text-decoration:none;color:var(--ink);font-size:14.5px;background:var(--card)}
+.phase{margin-top:38px}.phase>h2{font-size:25px;font-weight:750}.phase>p{margin:4px 0 14px;color:var(--mute)}
+details.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;box-shadow:var(--shadow);scroll-margin-top:76px}
+.step>summary{list-style:none;display:flex;align-items:center;gap:13px;padding:14px 18px;cursor:pointer;border-radius:var(--r)}.step>summary::-webkit-details-marker{display:none}
+.n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;border:1.5px solid var(--line2);font-variant-numeric:tabular-nums}.fin .n{background:var(--ok);border-color:var(--ok);color:var(--onb)}
+.st{flex:1}.st h3{font-size:17px;font-weight:650}.st span{font-size:14px;color:var(--mute)}
+.chev{flex:none;width:20px;height:20px;color:var(--mute);transition:transform .18s}.step[open] .chev{transform:rotate(180deg)}
+.in{padding:0 18px 20px 65px}.in>p{margin:0 0 12px;max-width:68ch}
+.todo{list-style:none;padding:0;margin:0 0 14px}.todo label{display:flex;gap:11px;align-items:flex-start;padding:8px 10px;margin-left:-10px;border-radius:9px;cursor:pointer}.todo label:hover{background:var(--card2)}
+.todo input{flex:none;width:21px;height:21px;margin:2px 0 0;accent-color:var(--ok)}.todo span{flex:1}.todo input:checked~span{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
+.tag{flex:none;font-size:13px;font-weight:650;padding:2px 9px;border-radius:7px;margin-top:1px}.tag.o{background:var(--own-s);color:var(--own)}.tag.d{background:var(--dev-s);color:var(--dev)}
+.other{opacity:.72}
+.path{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 14px;font-size:14px}.path b{font-weight:600;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:4px 9px}.path i{color:var(--mute);font-style:normal}
+.note,.warn{border-radius:10px;padding:11px 14px;margin:0 0 14px;font-size:15px}.note{background:var(--dev-s)}.warn{background:var(--bad-s);color:var(--bad)}.warn b{display:block}
+.vals{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14.5px}.vals td{border-top:1px solid var(--line);padding:7px 8px 7px 0;vertical-align:middle}.vals code{font:13.5px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.vals td:last-child{text-align:right;width:76px;padding-right:0}.vals .btn{min-height:36px;padding:0 11px;font-size:13.5px}
+.links .btn{white-space:normal;padding-block:8px;line-height:1.3}.links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+figure{margin:0 0 14px}figure button{display:block;width:100%;padding:0;border:1px solid var(--line2);border-radius:10px;background:#fff;overflow:hidden}figure img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;object-position:top}figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.src{font-size:14px;color:var(--mute);margin:0}
+table.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}.t th,.t td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}.t thead th{border-top:0;font-size:14px;color:var(--mute)}.scroll{overflow-x:auto}
+dl{margin:10px 0 0}dt{font-weight:650;margin-top:10px}dd{margin:1px 0 0;color:var(--mute)}
+.sect{scroll-margin-top:76px;margin-top:34px}.sect h2{font-size:21px}
+dialog{border:0;padding:0;background:transparent;max-width:min(1240px,96vw);max-height:94vh}dialog::backdrop{background:rgba(10,5,15,.8)}dialog img{display:block;max-width:100%;max-height:82vh;border-radius:10px;background:#fff;margin:0 auto 10px}dialog p{color:#fff;margin:0 0 10px;text-align:center}dialog .btn{display:flex;margin:auto}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}#toast.on{opacity:1}
+#got{margin-top:16px;display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between}#got[hidden]{display:none}
+.foot{color:var(--mute);font-size:14px;padding-bottom:50px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+@media(max-width:560px){.in{padding:0 16px 18px}.step>summary{padding:13px 14px}.picks .seg{display:flex}.picks .seg button{flex:1;padding:0 8px;line-height:1.2}.picks>div{width:100%}.bar .btn{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.bar,nav,.btn,.picks,#toast{display:none!important}.grid{display:block}details.step{break-inside:avoid}body{background:#fff}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style></head><body>
+<header><div class="wrap">
+ <div class="row"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--brand)"/><path d="M12.5 10.5v11l9-5.5z" fill="var(--onb)"/></svg>NMM Softwares</div>
+ <div class="seg s" role="group" aria-label="Colour theme" data-k="theme"><button data-v="auto">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
+ <h1>Google and Apple setup guide</h1>
+ <p class="lead">Everything needed to put your streaming app on Google Play and the App Store and sell plans in it, in the right order. Tick things off as you go.</p>
+ <div class="picks">
+  <div><span>I am</span><div class="seg" role="group" aria-label="I am" data-k="who"><button data-v="all">Show both</button><button data-v="o">The business owner</button><button data-v="d">The developer</button></div></div>
+  <div><span>The business is</span><div class="seg" role="group" aria-label="The business is" data-k="biz"><button data-v="company">A registered company</button><button data-v="prop">A sole proprietor</button></div></div>
+  <div><span>Stores</span><div class="seg" role="group" aria-label="Stores" data-k="store"><button data-v="all">Both</button><button data-v="g">Google</button><button data-v="a">Apple</button></div></div>
+ </div>
+ <div id="got" class="box" hidden><span>This link carries someone’s ticks. Use them on this device? They replace yours.</span><span class="links" style="margin:0"><button class="btn p" id="use">Use them</button><button class="btn" id="skip">Keep mine</button></span></div>
+</div></header>
+<div class="bar"><div class="wrap row"><div class="pg"><b id="cnt" aria-live="polite"></b><div class="track"><i id="fill"></i></div></div><button class="btn" id="share">Share progress</button></div></div>
+<div class="wrap grid"><nav id="nav" aria-label="Sections"></nav><main id="main"></main></div>
+<footer class="wrap foot"><p>Checked against Google’s and Apple’s pages on 23 December 2026. Both change their screens and rules, so follow the linked source if something looks different. This is a practical guide, not legal or tax advice.</p><p>Red boxes in the pictures are ours. Pictures from Google and Apple belong to them and come from their public pages. Google Play is a trademark of Google LLC, and App Store is a trademark of Apple Inc. This guide is not made or approved by either company.</p><p>Your ticks stay in this browser. This page sends nothing anywhere and never asks for personal details.</p><button class="btn" id="reset">Clear all ticks</button></footer>
+<dialog id="big" aria-label="Larger picture"><img alt=""><p></p><button class="btn">Close</button></dialog><div id="toast" role="status"></div>
+<script src="data.js"></script><script src="app.js"></script></body></html>
