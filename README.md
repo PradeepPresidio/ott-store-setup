@@ -1,5 +1,5 @@
-# Google and Apple setup guide
+# Get your app into the stores
 
-An interactive checklist for a business owner and their developer: accounts, documents, plans, payments, ads, legal pages and launch.
+A step-by-step guide for the owner of a business: how to open the Google and Apple accounts, and everything else only the owner can do.
 
-Static page, no build step. Content is in `data.js`, behaviour in `app.js`. Ticks stay in the browser; "Share progress" puts them in a link.
+Static page, no build step. The steps are in `data.js`, the behaviour in `app.js`. Progress stays in the browser.

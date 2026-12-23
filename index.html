@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Google and Apple setup guide</title>
-<meta name="description" content="Every step to get a streaming app and its paid plans onto Google Play and the App Store."><meta name="robots" content="noindex">
+<meta name="description" content="How to open your Google and Apple accounts, step by step."><meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b3fd6'/%3E%3Cpath d='M9 16.5l5 5 9.5-11' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f5f9,#110d16);--bg2:light-dark(#efeaf4,#1a1421);--card:light-dark(#fff,#1b1522);--card2:light-dark(#f6f3f8,#241c2d);--line:light-dark(#e3dce9,#30273a);--line2:light-dark(#8d8297,#7c7088);--ink:light-dark(#1a1220,#f4eff7);--mute:light-dark(#5f5569,#b3a8be);--brand:light-dark(#5b3fd6,#a493ff);--onb:light-dark(#fff,#150f1c);--own:light-dark(#9a4600,#ffb27a);--own-s:light-dark(#fdeee0,#33210f);--dev:light-dark(#4a31bd,#b9acff);--dev-s:light-dark(#ece8fd,#251d45);--ok:light-dark(#08764b,#3ddc97);--ok-s:light-dark(#e2f5eb,#14261d);--bad:light-dark(#a8321f,#ff9d85);--bad-s:light-dark(#fdece8,#321a15);--shadow:0 1px 2px light-dark(rgba(30,15,45,.06),rgba(0,0,0,.35));--r:14px}
@@ -10,7 +10,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;line-height:1.18;letter-spacing:-.015em;text-wrap:balance}button,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--brand)}
 :focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
-.wrap{max-width:1160px;margin:0 auto;padding-inline:max(4vw,16px)}
+.wrap{max-width:820px;margin:0 auto;padding-inline:max(4vw,16px)}
 header{background:linear-gradient(180deg,var(--bg2),var(--bg));padding:20px 0 6px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;color:var(--mute)}.brand svg{width:26px;height:26px}
@@ -63,21 +63,30 @@ dialog{border:0;padding:0;background:transparent;max-width:min(1240px,96vw);max-
 @media(max-width:560px){.in{padding:0 16px 18px}.step>summary{padding:13px 14px}.picks .seg{display:flex}.picks .seg button{flex:1;padding:0 8px;line-height:1.2}.picks>div{width:100%}.bar .btn{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.bar,nav,.btn,.picks,#toast{display:none!important}.grid{display:block}details.step{break-inside:avoid}body{background:#fff}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.part{margin-top:34px}.part>h2{font-size:22px;font-weight:750;margin-bottom:12px}.in h4{margin:18px 0 10px;font-size:17px}
+.next p{margin:0}.early{display:block;margin:14px 2px 0;color:var(--mute);font-size:15px}.early:empty{display:none}.early b{color:var(--ink);font-weight:600}.early a{all:revert;color:var(--brand);font-size:15px}
+.how{list-style:none;counter-reset:h;padding:0;margin:0 0 18px}.how li{counter-increment:h;position:relative;padding:0 0 18px 42px}.how li:before{content:counter(h);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:var(--dev-s);color:var(--dev);font-weight:700;font-size:14px;display:grid;place-items:center}.how li:not(:last-child):after{content:"";position:absolute;left:13px;top:32px;bottom:5px;width:1px;background:var(--line)}
+.how strong{display:block;font-weight:600}.how strong b,.how span b{font-weight:650;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}.how span{display:block;color:var(--mute);margin-top:2px}.how .btn{margin:10px 0 4px;white-space:normal;padding-block:8px;line-height:1.3}.how figure{margin:12px 0 2px}
+.ok{background:var(--ok-s);border-radius:10px;padding:11px 14px;font-size:15px}.ok b,.note b{display:block}.ok b{color:var(--ok)}.in>.src{margin:14px 0 0}.in>.warn,.in>.note,.in>.ok{max-width:none;margin-bottom:14px}
+.bar .pg{max-width:none;padding:9px 0 12px}
+@media(max-width:560px){.how li{padding-left:38px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style></head><body>
-<header><div class="wrap">
- <div class="row"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--brand)"/><path d="M12.5 10.5v11l9-5.5z" fill="var(--onb)"/></svg>NMM Softwares</div>
+<header><div class="wrap"><div class="row"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--brand)"/><path d="M12.5 10.5v11l9-5.5z" fill="var(--onb)"/></svg>NMM Softwares</div>
  <div class="seg s" role="group" aria-label="Colour theme" data-k="theme"><button data-v="auto">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
- <h1>Google and Apple setup guide</h1>
- <p class="lead">Everything needed to put your streaming app on Google Play and the App Store and sell plans in it, in the right order. Tick things off as you go.</p>
- <div class="picks">
-  <div><span>I am</span><div class="seg" role="group" aria-label="I am" data-k="who"><button data-v="all">Show both</button><button data-v="o">The business owner</button><button data-v="d">The developer</button></div></div>
-  <div><span>The business is</span><div class="seg" role="group" aria-label="The business is" data-k="biz"><button data-v="company">A registered company</button><button data-v="prop">A sole proprietor</button></div></div>
-  <div><span>Stores</span><div class="seg" role="group" aria-label="Stores" data-k="store"><button data-v="all">Both</button><button data-v="g">Google</button><button data-v="a">Apple</button></div></div>
- </div>
- <div id="got" class="box" hidden><span>This link carries someone’s ticks. Use them on this device? They replace yours.</span><span class="links" style="margin:0"><button class="btn p" id="use">Use them</button><button class="btn" id="skip">Keep mine</button></span></div>
+
+ <h1>Get your app into the stores</h1>
+ <p class="lead">These are the things only you, the business owner, can do. Open a step and it shows you how, one click at a time. We do the technical work.</p>
+ <div class="picks"><div><span>My business is</span><div class="seg" role="group" aria-label="My business is" data-k="biz"><button data-v="company">A registered company or LLP</button><button data-v="prop">A sole proprietorship</button></div></div></div>
 </div></header>
-<div class="bar"><div class="wrap row"><div class="pg"><b id="cnt" aria-live="polite"></b><div class="track"><i id="fill"></i></div></div><button class="btn" id="share">Share progress</button></div></div>
-<div class="wrap grid"><nav id="nav" aria-label="Sections"></nav><main id="main"></main></div>
-<footer class="wrap foot"><p>Checked against Google’s and Apple’s pages on 23 December 2026. Both change their screens and rules, so follow the linked source if something looks different. This is a practical guide, not legal or tax advice.</p><p>Red boxes in the pictures are ours. Pictures from Google and Apple belong to them and come from their public pages. Google Play is a trademark of Google LLC, and App Store is a trademark of Apple Inc. This guide is not made or approved by either company.</p><p>Your ticks stay in this browser. This page sends nothing anywhere and never asks for personal details.</p><button class="btn" id="reset">Clear all ticks</button></footer>
-<dialog id="big" aria-label="Larger picture"><img alt=""><p></p><button class="btn">Close</button></dialog><div id="toast" role="status"></div>
-<script src="data.js"></script><script src="app.js"></script></body></html>
+<div class="bar"><div class="wrap"><div class="pg"><b id="cnt" aria-live="polite"></b><div class="track"><i id="fill"></i></div></div></div></div>
+<main class="wrap" style="padding-block:22px 40px">
+ <section class="box next" id="next"></section>
+ <p class="note" style="margin:0"><b>Keep your passwords, codes and ID to yourself</b>Type them only on Google’s, Apple’s or your bank’s own site. We will never ask for them.</p>
+ <p class="early" id="early"></p>
+ <div id="list"></div>
+ <section class="part"><h2>What it costs</h2><div class="box"><table class="t" style="margin:0"><tbody id="costs"></tbody></table><p class="src" style="margin-top:10px">Prices from Google and Apple are before local tax.</p></div></section>
+</main>
+<footer class="wrap foot"><p>Checked against Google’s and Apple’s own pages on 23 December 2026. Their screens can change. If yours looks different, send us a photo of it, with private details covered.</p><p>The red boxes in the pictures are ours. The pictures come from Google’s and Apple’s public pages and belong to them. Neither company made or approved this guide. For legal and tax questions, ask your lawyer and accountant.</p><p>Your progress is saved only on this device.</p><button class="btn" id="reset">Start again</button></footer>
+<dialog id="big" aria-label="Larger picture"><img alt=""><p></p><button class="btn">Close</button></dialog>
+<script src="data.js?v=2"></script><script src="app.js?v=2"></script></body></html>
