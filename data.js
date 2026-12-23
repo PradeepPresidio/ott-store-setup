@@ -1,7 +1,7 @@
 // The customer's guide. we: what we do for them. how: [what to do, more detail, picture, 'company'|'prop' if only for one type, number of the link]. **text** is a button or field name.
 const PLAY='https://support.google.com/googleplay/android-developer/answer/',AH='https://developer.apple.com/help/';
 const CONSOLE=['Open Play Console','https://play.google.com/console'],ASC=['Open App Store Connect','https://appstoreconnect.apple.com'];
-const WE=['Set up your web address, work e-mail and website','Prepare the answers for every form, so you only copy and paste','Set up the app, plans and prices in both stores','Set up sign-in, notifications and ads','Test everything, send the app for review and answer the stores’ technical questions'];
+const WE=['Set up your web address, work e-mail and website','Help you on a call whenever a form is unclear','Set up the app, plans and prices in both stores','Set up sign-in, notifications and ads','Test everything, send the app for review and answer the stores’ technical questions'];
 const PARTS=[
 {t:'Before we start',steps:[
  {id:'papers',t:'Keep these things ready',time:'About an hour',
@@ -16,10 +16,10 @@ const PARTS=[
   warn:'Keep the ID photo, PAN, bank and card details with you. You enter them yourself on Google’s and Apple’s own sites. We do not need them.',
   src:[['Google: papers accepted in India',PLAY+'15633622?hl=en&co=GENIE.CountryCode%3DIN']]},
  {id:'basics',t:'Send us your business details',time:'15 minutes',
-  we:'With these we set up your web address, work e-mail and website, and prepare the answers for all the forms.',
+  we:'With these we set up your web address, work e-mail and website.',
   why:'These details will be public anyway, so you can send them in a normal message.',
   how:[
-   ['Copy the business name and address from your registration paper','Letter by letter, including “Pvt Ltd” or “Private Limited”. Google and Apple refuse names that do not match.'],
+   ['Copy the business name and address from your registration paper','Letter by letter, including “Pvt Ltd” or “Private Limited”. Keep this message, because you will copy from it into Google’s and Apple’s forms.'],
    ['Add the name and job title of the person who signs',''],
    ['Add a phone number and an e-mail address for the public','Google shows them on your app’s page, so do not use a private number.'],
    ['Add your logo and two or three sentences about your business',''],
@@ -51,12 +51,12 @@ const PARTS=[
   done:'You can sign in at account.apple.com, and Apple asks for a code from your phone.',tell:'that it is ready (never the password).',
   src:[['Apple: new account','https://support.apple.com/en-us/108647'],['Apple: two-factor authentication','https://support.apple.com/en-us/102660']]},
  {id:'duns',t:'Request your D-U-N-S number',time:'10 minutes, then up to 30 days of waiting',early:1,
-  we:'We send you the answers to copy, and check the number when it arrives.',
+  we:'We check the number and its details when it arrives.',
   why:'This free nine-digit number proves that your business exists. Google and Apple both use it.',
   note:{prop:'You can skip this step. Then open a personal account at Google, which needs a 14-day test before launch. With the number, you can open a business account and avoid that test.'},
   how:[
    ['Open Apple’s search page and sign in','Use your new Apple Account.','','',0],
-   ['Paste the answers we sent you','They are the business name, address and your work contact details.','a-duns:Apple’s page about the number. The search is behind the marked link.'],
+   ['Fill in the form','Business name and address: copy them from the message you sent us. Mailing address: the same, unless your post goes elsewhere. Contact: your own name, work e-mail and phone number.','a-duns:Apple’s page about the number. The search is behind the marked link.'],
    ['Look at the results','If your business is listed, ask for the number to be sent to you. If it is not, choose to send your details to Dun & Bradstreet.'],
    ['Answer if Dun & Bradstreet calls or writes','They may ask about the type of business or the number of employees. Keep your registration paper ready.']],
   links:[['Search or request the number','https://developer.apple.com/enroll/duns-lookup/']],
@@ -66,13 +66,17 @@ const PARTS=[
 ]},
 {t:'Google Play, for Android',steps:[
  {id:'play',t:'Open your Google Play account',time:'30 minutes, then a few days of waiting',early:1,
-  we:'We send you the answers for every field. We can stay on a call while you do it.',
+  we:'We can stay on a call while you do it.',
   why:'You sign a contract with Google and show your ID here, so it has to be you.',
   how:[
    ['Open the sign-up page','Sign in with your new Google Account, not a private one.','g-signup:Enter your work e-mail address and click “Next”.','',0],
    ['Choose **Organization** as the account type','','','company'],
    ['Choose the account type','Choose **Organization** if you have a D-U-N-S number. Otherwise choose the personal account.','','prop'],
-   ['Paste our answers into the form','They cover the names, address, D-U-N-S number, website and contact details.'],
+   ['Enter the developer name','People see it under your app’s name, so use your brand or business name.'],
+   ['Enter your D-U-N-S number','Check that the business name and address match your registration paper.','','company'],
+   ['Create the payments profile','Copy the legal name and address from the message you sent us.','','company'],
+   ['Create the payments profile','Use the legal name and address on your papers. If you chose **Organization**, enter the D-U-N-S number too.','','prop'],
+   ['Enter the contact details','For Google: your work e-mail and your own mobile number. For the public: the phone number and e-mail address you chose for that. Website: the one we set up.'],
    ['Read the agreement and accept it',''],
    ['Pay the US$25 fee with a card','It is covered by the money you gave us for fees. Tell us before you pay, so we can arrange it with you.'],
    ['Upload your registration paper and the ID photo','Google asks for them on the home page of Play Console.','','company'],
@@ -110,7 +114,7 @@ const PARTS=[
 ]},
 {t:'Apple App Store, for iPhone',steps:[
  {id:'aenr',t:'Apply to Apple',time:'20 minutes, then 1 to 2 weeks of waiting',early:1,
-  we:'We send you the answers for every field, and tell you when Apple can see your D-U-N-S number.',
+  we:'We tell you when to start. Apple needs about 2 working days to see a new D-U-N-S number. We can stay on a call while you do it.',
   why:'Apple’s rules say that the owner must apply. We are not allowed to do it for you.',
   how:[
    ['Open Apple’s page and click **Start your enrollment**','','a-enroll:The marked button starts it.','',0],
@@ -118,7 +122,7 @@ const PARTS=[
    ['Enter your own legal name, phone number and address','Use the name on your ID, not the business name. If Apple asks for a photo of your ID, upload it here.'],
    ['Choose **Company / Organization**','','','company'],
    ['Choose **Individual / Sole Proprietor**','The App Store will then show your own legal name as the seller.','','prop'],
-   ['Paste our answers about the business','Confirm that you may sign for it. Apple may ask for a colleague who can confirm this.','a-org:What Apple checks.','company'],
+   ['Enter the details of the business','Copy the legal name and address from the message you sent us. Add the D-U-N-S number, phone number and website. Then confirm that you may sign for the business. Apple may ask for a colleague who can confirm this.','a-org:What Apple checks.','company'],
    ['Send the application and watch your e-mail and phone','Apple may call to check the details. Pick up, even if the number is foreign.']],
   links:[['Start at Apple','https://developer.apple.com/programs/enroll/']],
   done:'Apple writes that your application is approved.',tell:'a message as soon as Apple writes or calls.',
