@@ -204,6 +204,7 @@ const PARTS=[
   we:'We send you a summary to check, then enter everything in both stores.',
   why:'Prices can change later, but the technical names behind the app and its plans cannot.',
   how:[
+   ['Send us the app’s name and your plans','For each plan: its name, monthly price, yearly price and what people get. Also tell us if you want a free trial, and for how many days.'],
    ['Read the summary we send you','It has the app’s name, each plan, its monthly and yearly price, and any free trial.'],
    ['Remember what the stores keep','Google keeps 15% of each payment. Apple keeps 15% with the lower fee.'],
    ['Reply “yes”, or tell us what to change','']],
@@ -236,3 +237,40 @@ const PARTS=[
 ]},
 ];
 const COSTS=[['Google Play account, US$25 once','Covered by the money you gave us for fees'],['Apple developer program, US$99 a year','Covered by the money you gave us for fees. We tell you before the next year is due'],['D-U-N-S number, Firebase and Google’s ads accounts','Free'],['Lawyer and accountant','You pay them directly'],['Google’s fee on plans','15% of each payment'],['Apple’s fee on plans','15% with the lower fee, otherwise 30% in a subscriber’s first year']];
+// Everything the customer sends us. [id, text, step that explains it, 'company'|'prop' if only for one type]
+const NEED=[
+['Your business',[
+ ['name','Legal name and address, exactly as on the registration paper','basics'],
+ ['signer','Name and job title of the person who signs','basics'],
+ ['public','Phone number and e-mail address for the public','basics'],
+ ['support','E-mail address where your viewers can ask for help'],
+ ['about','Two or three sentences about your business','basics'],
+ ['logo','Your logo, in the best quality you have','basics'],
+ ['web','Your web address, or one or two names you like','basics']]],
+['Your accounts',[
+ ['duns','D-U-N-S number, with the name and address shown with it','duns','company'],
+ ['dunsp','D-U-N-S number, if you decided to get one','duns','prop'],
+ ['ginv','Invitation to your Google Play account','verify'],
+ ['ainv','Invitation to your App Store account','aagr'],
+ ['adinv','Invitation to Ad Manager, if you want Google’s ads','ads'],
+ ['banks','A message when both bank accounts are active, without the numbers','abank']]],
+['Your content',[
+ ['titles','List of all films, series, songs and podcasts, with owner and end date','rights'],
+ ['ratings','Age rating for each title, with a few words about why','rate'],
+ ['files','The video and audio files, with subtitles if you have them. Ask us how to send large files'],
+ ['art','Posters and trailers']]],
+['Legal',[
+ ['officer','Name and public contact details of your grievance officer','rate'],
+ ['texts','Final privacy policy, terms of use, and cancellation and refund policy','legal']]],
+['Your decisions',[
+ ['app','The app’s name','plans'],
+ ['plans','Each plan: name, monthly price, yearly price and what people get','plans'],
+ ['trial','Free trial: yes or no, and how many days','plans'],
+ ['yes','Your “yes” to our summary of the name, plans and prices','plans']]],
+['Test and launch',[
+ ['phone','The Google or Apple address you use on your phone','try'],
+ ['twelve','Google addresses of at least 12 testers, if you have a personal Google Play account','t12','prop'],
+ ['hindi','Name of someone who can check the Hindi text in the app'],
+ ['wrong','List of anything that is wrong or unclear in the test app','try'],
+ ['final','Your final “yes” in writing','try']]],
+];
