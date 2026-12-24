@@ -270,7 +270,6 @@ const NEED=[
 ['Test and launch',[
  ['phone','The Google or Apple address you use on your phone','try'],
  ['twelve','Google addresses of at least 12 testers, if you have a personal Google Play account','t12','prop'],
- ['hindi','Name of someone who can check the Hindi text in the app'],
  ['wrong','List of anything that is wrong or unclear in the test app','try'],
  ['final','Your final “yes” in writing','try']]],
 ];
